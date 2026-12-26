@@ -41,3 +41,4 @@ dialog { width:min(92vw,360px); border:1px solid var(--line); border-radius:14px
 .error { color:#d23b3b; margin:.2rem 0; min-height:1.2em; }
 .skip { position:absolute; left:-999px; } .skip:focus { left:8px; top:8px; background:#fff; color:#000; padding:.5rem; z-index:2; }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.buckets button[aria-pressed=true] { opacity:1; outline:3px solid #ffd23f; }

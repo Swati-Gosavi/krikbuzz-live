@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: NODE_ENV, value: production }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: LLM_URL, value: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions" }
+      - { key: LLM_MODEL, value: gemini-3.5-flash-lite }
+      - { key: LLM_KEY, sync: false }
+      - { key: LLM2_URL, value: "https://api.groq.com/openai/v1/chat/completions" }
+      - { key: LLM2_MODEL, value: openai/gpt-oss-20b }
+      - { key: LLM2_KEY, sync: false }
