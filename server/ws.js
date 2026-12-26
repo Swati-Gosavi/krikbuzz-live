@@ -30,7 +30,7 @@ export function createHub() {
   }
 
   function handleIncoming(socket, chunk) {
-    let buf = Buffer.concat([socket.pending, chunk]);
+    let buf = Buffer.concat([socket.unread, chunk]);
     while (buf.length >= 2) {
       const opcode = buf[0] & 0x0f;
       let len = buf[1] & 0x7f;
@@ -49,7 +49,7 @@ export function createHub() {
       if (opcode === 0x9) send(socket, frame(body, 0xa));
       buf = buf.subarray(offset + 4 + len);
     }
-    socket.pending = buf;
+    socket.unread = buf;
   }
 
   const heartbeat = setInterval(() => {
@@ -66,7 +66,7 @@ export function createHub() {
       socket.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\n' +
         `Connection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`);
       socket.setNoDelay(true);
-      socket.pending = Buffer.alloc(0);
+      socket.unread = Buffer.alloc(0);
       const set = room(matchId);
       // Replay and join happen in one synchronous block, so no ball can slip in between.
       for (const message of replay()) socket.write(frame(JSON.stringify(message)));
