@@ -51,7 +51,7 @@ function renderScore() {
   $('score').textContent = `${score.runs}/${score.wickets}`;
   $('overs').textContent = `(${score.overs} ov)`;
   $('meta').textContent = `Run rate ${score.runRate.toFixed(2)}` + (score.target ? ` · Target ${score.target}` : '');
-  $('batters').textContent = last ? `${last.striker} & ${last.nonStriker} · ${last.bowler} bowling` : '';
+  $('batters').textContent = last ? `${[last.striker, last.nonStriker].filter((n) => n !== last.wicket?.player).join(' & ')} · ${last.bowler} bowling` : '';
   const chips = balls.filter((b) => last && b.game === last.game && b.innings === last.innings && b.over === last.over)
     .map((b) => el('span', chipText(b), `chip${b.wicket ? ' w' : b.runs >= 4 ? ' b' : ''}`));
   $('thisover').replaceChildren(...chips);
@@ -66,7 +66,9 @@ function feedItem(b) {
 }
 
 function renderFeed() {
-  const items = balls.slice(-40).reverse().map(feedItem);
+  const last = balls.at(-1);
+  const current = balls.filter((b) => b.game === last.game && b.innings === last.innings);
+  const items = current.slice(-40).reverse().map(feedItem);
   $('feed').replaceChildren(...(items.length ? items : [el('li', 'Waiting for the first ball…', 'empty')]));
 }
 
@@ -103,7 +105,7 @@ function renderPrediction() {
 async function loadLeaderboard() {
   const { leaderboard } = await api(`${API}/leaderboard`);
   $('leaders').replaceChildren(...(leaderboard.length
-    ? leaderboard.map((r) => el('li', `${r.rank}. ${r.name} — ${r.points} pts (${r.played} overs)`))
+    ? leaderboard.map((r) => el('li', `${r.rank}. ${r.name} — ${r.points} pts (${r.played} ${r.played === 1 ? 'over' : 'overs'})`))
     : [el('li', 'No scores yet. Be the first to predict.', 'empty')]));
   if (session) {
     myPredictions = (await api(`${API}/predictions`)).predictions;
@@ -218,9 +220,15 @@ if (Recognition) {
   $('mic').addEventListener('click', () => {
     const rec = new Recognition();
     rec.lang = 'en-IN';
-    rec.onresult = (e) => { $('ask-text').value = e.results[0][0].transcript; $('ask-form').requestSubmit(); };
+    let heard = ''; // some browsers report half-finished phrases, so keep only the last one
+    rec.onresult = (e) => { heard = e.results[e.results.length - 1][0].transcript; };
     rec.onerror = () => { $('ask-text').placeholder = 'Could not hear you. Type your question.'; };
-    rec.onend = () => { $('mic').disabled = false; };
+    rec.onend = () => {
+      $('mic').disabled = false;
+      if (!heard) return;
+      $('ask-text').value = heard;
+      $('ask-form').requestSubmit(); // once, after listening has finished
+    };
     $('mic').disabled = true;
     rec.start();
   });
