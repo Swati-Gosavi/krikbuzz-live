@@ -267,6 +267,8 @@ let signingUp = false;
 function setSession(value) {
   session = value;
   store.set('session', value);
+  $('answers').replaceChildren();
+  $('chat-text').value = $('chat-msg').textContent = $('predict-msg').textContent = '';
   myPredictions = [];
   $('auth-open').textContent = session ? `Log out (${session.user.name})` : 'Log in';
   if (snapshot) renderPrediction();
