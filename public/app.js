@@ -89,6 +89,7 @@ function renderSummary(s) {
 
 function renderPrediction() {
   const p = snapshot.prediction;
+  if ($('predict-title').textContent !== `Innings ${p.innings}, over ${p.over}`) $('predict-msg').textContent = '';
   $('predict-title').textContent = `Innings ${p.innings}, over ${p.over}`;
   const mine = myPredictions.find((x) => x.innings === p.innings && x.over === p.over);
   for (const button of document.querySelectorAll('[data-bucket]')) {
