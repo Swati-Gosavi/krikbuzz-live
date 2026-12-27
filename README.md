@@ -77,3 +77,4 @@ Override with `FAN_*` and `ADMIN_*` environment variables.
 | Design, server, web client, tests, docs | Generated with Claude (Anthropic) from the problem statement, 26 Dec 2026 |
 | In the product | An LLM (Gemini, Groq as backup) for commentary, moderation and classifying Ask questions |
 | Where AI is deliberately not used | Scores, statistics, prediction scoring and Ask answers are computed by code |
+| My testing | I tested the live site, ran the 50-client check, and found repeated mic questions and old questions showing after switching accounts. Claude wrote the fixes and I uploaded them |
