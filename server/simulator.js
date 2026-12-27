@@ -3,7 +3,7 @@ import { isLegal, totals } from './score.js';
 
 export const TEAMS = [
   { name: 'Mumbai Mavericks', players: ['R. Sharma', 'I. Kishan', 'S. Yadav', 'T. Varma', 'H. Pandya', 'T. David', 'N. Dhir', 'M. Santner', 'D. Chahar', 'T. Boult', 'J. Bumrah'] },
-  { name: 'Pune Panthers', players: ['R. Gaikwad', 'Y. Jaiswal', 'S. Samson', 'R. Tripathi', 'S. Dube', 'R. Jadeja', 'M. Dhoni', 'W. Sundar', 'S. Thakur', 'K. Yadav', 'A. Singh'] },
+  { name: 'Pune Panthers', players: ['R. Gaikwad', 'Y. Jaiswal', 'S. Samson', 'R. Tripathi', 'S. Dube', 'M. Dhoni', 'R. Jadeja', 'W. Sundar', 'S. Thakur', 'K. Yadav', 'A. Singh'] },
 ];
 const MAX_OVERS = 20;
 const OUTCOMES = [
