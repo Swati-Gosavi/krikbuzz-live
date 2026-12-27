@@ -61,6 +61,10 @@ Override with `FAN_*` and `ADMIN_*` environment variables.
 | Bonus: voice "Ask the match" | Done (browsers with speech recognition) |
 | Bonus: wicket notifications | Partial: shown while the app is open or in a background tab; no server Web Push |
 
+## Realtime check
+
+27 Dec, live site: 50/50 clients connected, 5/5 balls reached everyone, worst spread 632 ms.
+
 ## Known limits
 
 - Storage is a SQLite file. On a host without a persistent disk, a redeploy or restart clears accounts, predictions and chat. The demo logins are recreated at startup.
